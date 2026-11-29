@@ -1,0 +1,850 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROYAL BARBER</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <a class="logo" href="#" onclick="showPage('home')">
+        ROYAL <span>BARBER</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="#" onclick="showPage('home')">الرئيسية</a>
+        <a href="#" onclick="showPage('services')">الخدمات</a>
+        <a href="#" onclick="showPage('barbers')">الحلاقين</a>
+        <a href="#" onclick="showPage('booking')">الحجز</a>
+        <a href="#" onclick="showPage('dashboard')">الإدارة</a>
+    </div>
+
+</nav>
+
+<main>
+
+    <!-- HOME -->
+    <section id="home" class="page">
+
+        <div class="hero">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    PREMIUM BARBER EXPERIENCE
+                </span>
+
+                <h1>
+                    YOUR STYLE.<br>
+                    <span>YOUR IDENTITY.</span>
+                </h1>
+
+                <p>
+                    مش مجرد حلاقة.. دي تجربة مختلفة.
+                    اكتشف الأناقة والاهتمام بأدق التفاصيل.
+                </p>
+
+                <div class="hero-buttons">
+                    <button onclick="showPage('booking')">
+                        احجز موعدك الآن
+                    </button>
+
+                    <button class="outline-btn" onclick="showPage('services')">
+                        اكتشف خدماتنا
+                    </button>
+                </div>
+
+                <div class="hero-stats">
+
+                    <div>
+                        <h3>100%</h3>
+                        <span>اهتمام بالتفاصيل</span>
+                    </div>
+
+                    <div>
+                        <h3>ROYAL</h3>
+                        <span>جودة وأناقة</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-decoration">
+                <div class="gold-circle">
+                    <span>RB</span>
+                    <small>ROYAL BARBER CLUB</small>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SERVICES -->
+    <section id="services" class="page hidden">
+
+        <div class="section-heading">
+
+            <span>WHAT WE OFFER</span>
+
+            <h1>خدماتنا المميزة</h1>
+
+            <p>
+                اختار إطلالتك واستمتع بتجربة ملكية.
+            </p>
+
+        </div>
+
+        <!-- PRICE NOTICE -->
+        <div class="price-notice">
+
+            <h3>قائمة الأسعار المتوفرة</h3>
+
+            <p>
+                هذه قائمة الأسعار المتاحة حاليًا.
+                برجاء إرسال الخدمة المطلوبة إلى المشرف،
+                ومراجعة السعر معه قبل تأكيد الحجز.
+            </p>
+
+            <span>
+                الأسعار قابلة للمراجعة والتحديث.
+            </span>
+
+        </div>
+
+
+        <div class="service-container">
+
+            <!-- ORIGINAL SERVICES -->
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600"
+                    alt="حلاقة شعر"
+                >
+
+                <div class="service-info">
+                    <h3>حلاقة شعر</h3>
+                    <p>أحدث القصات بأيدي محترفة.</p>
+                    <span>100 جنيه</span>
+                    <button onclick="selectService('حلاقة شعر')">
+                        احجز الآن
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600"
+                    alt="حلاقة ذقن"
+                >
+
+                <div class="service-info">
+                    <h3>حلاقة ذقن</h3>
+                    <p>عناية وتحديد باحترافية.</p>
+                    <span>60 جنيه</span>
+                    <button onclick="selectService('حلاقة ذقن')">
+                        احجز الآن
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600"
+                    alt="شعر وذقن"
+                >
+
+                <div class="service-info">
+                    <h3>شعر + ذقن</h3>
+                    <p>إطلالة متكاملة وأنيقة.</p>
+                    <span>140 جنيه</span>
+                    <button onclick="selectService('شعر + ذقن')">
+                        احجز الآن
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- SERVICES: 160 EGP -->
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600"
+                    alt="الفوطة الساخنة"
+                >
+
+                <div class="service-info">
+                    <h3>الفوطة الساخنة</h3>
+                    <p>كمادات دافئة لتهيئة البشرة قبل الحلاقة.</p>
+                    <span>160 جنيه</span>
+                    <button onclick="selectService('الفوطة الساخنة')">
+                        احجز الآن
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600"
+                    alt="الفوطة الباردة"
+                >
+
+                <div class="service-info">
+                    <h3>الفوطة الباردة</h3>
+                    <p>تهدئة وانتعاش البشرة بعد الحلاقة.</p>
+                    <span>160 جنيه</span>
+                    <button onclick="selectService('الفوطة الباردة')">
+                        احجز الآن
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600"
+                    alt="تحديد الذقن"
+                >
+
+                <div class="service-info">
+                    <h3>تحديد الذقن</h3>
+                    <p>تحديد وتنظيف اللحية باحترافية.</p>
+                    <span>160 جنيه</span>
+                    <button onclick="selectService('تحديد الذقن')">
+                        احجز الآن
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600"
+                    alt="تنظيف البشرة"
+                >
+
+                <div class="service-info">
+                    <h3>تنظيف البشرة</h3>
+                    <p>عناية وتنظيف أساسي لبشرة الوجه.</p>
+                    <span>160 جنيه</span>
+                    <button onclick="selectService('تنظيف البشرة')">
+                        احجز الآن
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600"
+                    alt="غسيل الشعر"
+                >
+
+                <div class="service-info">
+                    <h3>غسيل الشعر</h3>
+                    <p>غسيل الشعر بالشامبو والتجفيف.</p>
+                    <span>160 جنيه</span>
+                    <button onclick="selectService('غسيل الشعر')">
+                        احجز الآن
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600"
+                    alt="تصفيف الشعر"
+                >
+
+                <div class="service-info">
+                    <h3>تصفيف الشعر</h3>
+                    <p>تصفيف الشعر وإضافة اللمسة النهائية.</p>
+                    <span>160 جنيه</span>
+                    <button onclick="selectService('تصفيف الشعر')">
+                        احجز الآن
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600"
+                    alt="صبغة الشعر والذقن"
+                >
+
+                <div class="service-info">
+                    <h3>صبغة الشعر والذقن</h3>
+                    <p>تغيير اللون أو تغطية الشيب.</p>
+                    <span>160 جنيه</span>
+                    <button onclick="selectService('صبغة الشعر والذقن')">
+                        احجز الآن
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- SERVICES: 180 EGP -->
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600"
+                    alt="ماسك الوجه"
+                >
+
+                <div class="service-info">
+                    <h3>ماسك الوجه</h3>
+                    <p>عناية تجميلية بسيطة للوجه.</p>
+                    <span>180 جنيه</span>
+                    <button onclick="selectService('ماسك الوجه')">
+                        احجز الآن
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600"
+                    alt="إزالة شعر الأنف والأذن"
+                >
+
+                <div class="service-info">
+                    <h3>إزالة شعر الأنف والأذن</h3>
+                    <p>تنظيف واهتمام بالتفاصيل.</p>
+                    <span>180 جنيه</span>
+                    <button onclick="selectService('إزالة شعر الأنف والأذن')">
+                        احجز الآن
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600"
+                    alt="تنظيف الحواجب"
+                >
+
+                <div class="service-info">
+                    <h3>تنظيف الحواجب</h3>
+                    <p>ترتيب وتنظيف الحواجب.</p>
+                    <span>180 جنيه</span>
+                    <button onclick="selectService('تنظيف الحواجب')">
+                        احجز الآن
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600"
+                    alt="تقشير الوجه"
+                >
+
+                <div class="service-info">
+                    <h3>تقشير الوجه</h3>
+                    <p>عناية بالبشرة وإزالة الخلايا السطحية.</p>
+                    <span>180 جنيه</span>
+                    <button onclick="selectService('تقشير الوجه')">
+                        احجز الآن
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600"
+                    alt="مساج الرأس"
+                >
+
+                <div class="service-info">
+                    <h3>مساج الرأس</h3>
+                    <p>جلسة استرخاء وتدليك لفروة الرأس.</p>
+                    <span>180 جنيه</span>
+                    <button onclick="selectService('مساج الرأس')">
+                        احجز الآن
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600"
+                    alt="مساج الوجه"
+                >
+
+                <div class="service-info">
+                    <h3>مساج الوجه</h3>
+                    <p>تدليك لطيف للوجه للاسترخاء.</p>
+                    <span>180 جنيه</span>
+                    <button onclick="selectService('مساج الوجه')">
+                        احجز الآن
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600"
+                    alt="تنظيف الرقبة"
+                >
+
+                <div class="service-info">
+                    <h3>تنظيف الرقبة</h3>
+                    <p>تنظيف وترتيب منطقة الرقبة.</p>
+                    <span>180 جنيه</span>
+                    <button onclick="selectService('تنظيف الرقبة')">
+                        احجز الآن
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600"
+                    alt="واكس الوجه"
+                >
+
+                <div class="service-info">
+                    <h3>واكس الوجه</h3>
+                    <p>إزالة شعر الوجه بالشمع المخصص.</p>
+                    <span>180 جنيه</span>
+                    <button onclick="selectService('واكس الوجه')">
+                        احجز الآن
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BARBERS -->
+    <section id="barbers" class="page hidden">
+
+        <div class="section-heading">
+            <span>MEET OUR TEAM</span>
+            <h1>فريق الحلاقين</h1>
+            <p>محترفون يهتمون بأدق تفاصيل إطلالتك.</p>
+        </div>
+
+        <div class="barber-container">
+
+            <div class="barber-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1582893561942-d61adcb2e534?w=600"
+                    alt="الحلاق الأول"
+                >
+
+                <div class="barber-info">
+                    <h3>أحمد محمد</h3>
+                    <span>Senior Barber</span>
+                    <p>متخصص في قصات الشعر الحديثة.</p>
+                    <button onclick="selectBarber('أحمد محمد')">
+                        احجز معاه
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="barber-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600"
+                    alt="الحلاق الثاني"
+                >
+
+                <div class="barber-info">
+                    <h3>عمر خالد</h3>
+                    <span>Beard Expert</span>
+                    <p>متخصص في تحديد الذقن والعناية بها.</p>
+                    <button onclick="selectBarber('عمر خالد')">
+                        احجز معاه
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="barber-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600"
+                    alt="الحلاق الثالث"
+                >
+
+                <div class="barber-info">
+                    <h3>يوسف علي</h3>
+                    <span>Style Specialist</span>
+                    <p>متخصص في الإطلالات الكلاسيكية.</p>
+                    <button onclick="selectBarber('يوسف علي')">
+                        احجز معاه
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOOKING -->
+    <section id="booking" class="page hidden">
+
+        <div class="section-heading">
+            <span>BOOK YOUR EXPERIENCE</span>
+            <h1>احجز موعدك</h1>
+            <p>اختار موعدك واستمتع بتجربة ROYAL BARBER.</p>
+        </div>
+
+        <div class="booking-container">
+
+            <div class="booking-info">
+
+                <h2>ROYAL BARBER</h2>
+
+                <p>
+                    اهتمام بالتفاصيل، جودة في الخدمة،
+                    وتجربة مختلفة.
+                </p>
+
+                <div class="booking-feature">
+                    ✦ حلاقون محترفون
+                </div>
+
+                <div class="booking-feature">
+                    ✦ مواعيد مرنة
+                </div>
+
+                <div class="booking-feature">
+                    ✦ خدمات بجودة عالية
+                </div>
+
+            </div>
+
+
+            <form id="bookingForm">
+
+                <h2>بيانات الحجز</h2>
+
+                <label for="customerName">
+                    الاسم بالكامل
+                </label>
+
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="اكتب اسمك"
+                    required
+                >
+
+
+                <label for="phone">
+                    رقم الهاتف
+                </label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="01xxxxxxxxx"
+                    required
+                >
+
+
+                <label for="service">
+                    الخدمة
+                </label>
+
+                <select id="service" required>
+
+                    <option value="">حدد الخدمة</option>
+
+                    <optgroup label="الخدمات الأساسية">
+                        <option>حلاقة شعر</option>
+                        <option>حلاقة ذقن</option>
+                        <option>شعر + ذقن</option>
+                    </optgroup>
+
+                    <optgroup label="خدمات 160 جنيه">
+                        <option>الفوطة الساخنة</option>
+                        <option>الفوطة الباردة</option>
+                        <option>تحديد الذقن</option>
+                        <option>تنظيف البشرة</option>
+                        <option>غسيل الشعر</option>
+                        <option>تصفيف الشعر</option>
+                        <option>صبغة الشعر والذقن</option>
+                    </optgroup>
+
+                    <optgroup label="خدمات 180 جنيه">
+                        <option>ماسك الوجه</option>
+                        <option>إزالة شعر الأنف والأذن</option>
+                        <option>تنظيف الحواجب</option>
+                        <option>تقشير الوجه</option>
+                        <option>مساج الرأس</option>
+                        <option>مساج الوجه</option>
+                        <option>تنظيف الرقبة</option>
+                        <option>واكس الوجه</option>
+                    </optgroup>
+
+                </select>
+
+
+                <label for="barber">
+                    الحلاق
+                </label>
+
+                <select id="barber" required>
+
+                    <option value="">حدد الحلاق</option>
+                    <option>أحمد محمد</option>
+                    <option>عمر خالد</option>
+                    <option>يوسف علي</option>
+
+                </select>
+
+
+                <label for="bookingDate">
+                    التاريخ
+                </label>
+
+                <input
+                    type="date"
+                    id="bookingDate"
+                    required
+                >
+
+
+                <label for="bookingTime">
+                    الوقت
+                </label>
+
+                <input
+                    type="time"
+                    id="bookingTime"
+                    required
+                >
+
+
+                <button type="submit">
+                    تأكيد الحجز
+                </button>
+
+                <p id="result"></p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- ADMIN LOGIN -->
+    <section id="adminLogin" class="page hidden">
+
+        <div class="login-container">
+
+            <div class="login-icon">RB</div>
+
+            <span>ROYAL BARBER ADMIN</span>
+
+            <h1>تسجيل دخول الإدارة</h1>
+
+            <p>
+                سجل الدخول للوصول إلى لوحة التحكم.
+            </p>
+
+            <form id="loginForm">
+
+                <label for="adminUsername">
+                    البريد الإلكتروني
+                </label>
+
+                <input
+                    type="email"
+                    id="adminUsername"
+                    placeholder="البريد الإلكتروني"
+                    required
+                >
+
+
+                <label for="adminPassword">
+                    كلمة المرور
+                </label>
+
+                <input
+                    type="password"
+                    id="adminPassword"
+                    placeholder="كلمة المرور"
+                    required
+                >
+
+
+                <button type="submit">
+                    تسجيل الدخول
+                </button>
+
+                <p id="loginMessage"></p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page hidden">
+
+        <div class="dashboard-header">
+
+            <div>
+                <span>ADMINISTRATION</span>
+                <h1>لوحة التحكم</h1>
+                <p>أهلاً بك في إدارة ROYAL BARBER</p>
+            </div>
+
+            <button class="logout-btn" onclick="logout()">
+                تسجيل الخروج
+            </button>
+
+        </div>
+
+
+        <div class="dashboard-stats">
+
+            <div class="stat-card">
+                <span>إجمالي الحجوزات</span>
+                <h2 id="totalBookings">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>حجوزات اليوم</span>
+                <h2 id="todayBookings">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>حجوزات جديدة</span>
+                <h2 id="newBookings">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>حجوزات مؤكدة</span>
+                <h2 id="confirmedBookings">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>حجوزات ملغية</span>
+                <h2 id="cancelledBookings">0</h2>
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-table">
+
+            <h2>قائمة الحجوزات</h2>
+
+            <div class="booking-filter">
+
+                <label for="bookingFilter">
+                    عرض الحجوزات:
+                </label>
+
+                <select id="bookingFilter">
+                    <option value="all">كل الحجوزات</option>
+                    <option value="New">الجديدة</option>
+                    <option value="Confirmed">المؤكدة</option>
+                    <option value="Cancelled">الملغية</option>
+                </select>
+
+            </div>
+
+            <div id="bookingsList">
+                <p>لا توجد حجوزات حتى الآن.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <h2>ROYAL BARBER</h2>
+
+    <p>STYLE IS YOUR IDENTITY.</p>
+
+    <small>
+        © 2026 ROYAL BARBER. ALL RIGHTS RESERVED.
+    </small>
+
+</footer>
+
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,591 @@
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    getDocs,
+    doc,
+    writeBatch,
+    updateDoc
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+
+// Firebase configuration
+const firebaseConfig = {
+    apiKey: "AIzaSyBAmeXx61r-o70wWX7eCf8CCr002IlQ1q8",
+    authDomain: "royal-barber-f441b.firebaseapp.com",
+    projectId: "royal-barber-f441b",
+    storageBucket: "royal-barber-f441b.firebasestorage.app",
+    messagingSenderId: "472457641698",
+    appId: "1:472457641698:web:89fa9e30049923263728bb"
+};
+
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const ADMIN_UID = "37goFn8eelanqVGJcIxtSYqhWwI3";
+
+let isAdminLoggedIn = false;
+let allBookings = [];
+let currentFilter = "all";
+
+
+// Navigation
+function showPage(pageId) {
+
+    if (pageId === "dashboard" && !isAdminLoggedIn) {
+        pageId = "adminLogin";
+    }
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.add("hidden");
+    });
+
+    const selectedPage = document.getElementById(pageId);
+
+    if (selectedPage) {
+        selectedPage.classList.remove("hidden");
+    }
+
+    if (pageId === "dashboard") {
+        updateDashboard();
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+// Select service
+function selectService(service) {
+    document.getElementById("service").value = service;
+    showPage("booking");
+}
+
+
+// Select barber
+function selectBarber(barber) {
+    document.getElementById("barber").value = barber;
+    showPage("booking");
+}
+
+
+// Set minimum booking date
+const dateInput = document.getElementById("bookingDate");
+
+if (dateInput) {
+
+    const today = new Date();
+
+    const localDate = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    );
+
+    dateInput.min = localDate.toISOString().split("T")[0];
+}
+
+
+// Escape HTML
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+
+}
+
+
+// Create slot ID
+function createSlotId(barber, date, time) {
+
+    return encodeURIComponent(
+        `${barber}_${date}_${time}`
+    );
+
+}
+
+
+// Booking form
+const bookingForm = document.getElementById("bookingForm");
+
+if (bookingForm) {
+
+    bookingForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const booking = {
+
+            name: document.getElementById("customerName").value.trim(),
+
+            phone: document.getElementById("phone").value.trim(),
+
+            service: document.getElementById("service").value,
+
+            barber: document.getElementById("barber").value,
+
+            date: document.getElementById("bookingDate").value,
+
+            time: document.getElementById("bookingTime").value,
+
+            status: "New"
+
+        };
+
+        const result = document.getElementById("result");
+
+        if (
+            !booking.name ||
+            !booking.phone ||
+            !booking.service ||
+            !booking.barber ||
+            !booking.date ||
+            !booking.time
+        ) {
+
+            result.textContent = "من فضلك أكمل جميع البيانات.";
+
+            return;
+
+        }
+
+        if (booking.date < dateInput.min) {
+
+            result.textContent = "لا يمكن اختيار تاريخ سابق.";
+
+            return;
+
+        }
+
+        result.textContent = "جاري التأكد من الموعد...";
+
+        try {
+
+            const slotId = createSlotId(
+                booking.barber,
+                booking.date,
+                booking.time
+            );
+
+            booking.slotId = slotId;
+
+            const bookingRef = doc(collection(db, "bookings"));
+            const slotRef = doc(db, "slots", slotId);
+
+            const batch = writeBatch(db);
+
+            batch.set(bookingRef, booking);
+
+            batch.set(slotRef, {
+                bookingId: bookingRef.id,
+                date: booking.date,
+                time: booking.time,
+                barber: booking.barber
+            });
+
+            await batch.commit();
+
+            result.textContent = "تم إرسال الحجز بنجاح.";
+
+            bookingForm.reset();
+
+        } catch (error) {
+
+            console.error("Booking error:", error);
+
+            if (error.code === "permission-denied") {
+
+                result.textContent =
+                    "الموعد محجوز بالفعل أو تعذر تنفيذ الحجز.";
+
+            } else {
+
+                result.textContent =
+                    "حصل خطأ أثناء الحجز. حاول مرة أخرى.";
+
+            }
+
+        }
+
+    });
+
+}
+
+
+// Admin login
+const loginForm = document.getElementById("loginForm");
+
+if (loginForm) {
+
+    loginForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const email =
+            document.getElementById("adminUsername").value.trim();
+
+        const password =
+            document.getElementById("adminPassword").value;
+
+        const message =
+            document.getElementById("loginMessage");
+
+        message.textContent = "جاري تسجيل الدخول...";
+
+        try {
+
+            const userCredential =
+                await signInWithEmailAndPassword(
+                    auth,
+                    email,
+                    password
+                );
+
+            if (userCredential.user.uid !== ADMIN_UID) {
+
+                await signOut(auth);
+
+                message.textContent =
+                    "هذا الحساب ليس حساب المدير.";
+
+                return;
+
+            }
+
+            isAdminLoggedIn = true;
+
+            loginForm.reset();
+
+            message.textContent =
+                "تم تسجيل الدخول بنجاح.";
+
+            showPage("dashboard");
+
+        } catch (error) {
+
+            console.error("Login error:", error);
+
+            message.textContent =
+                "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+
+        }
+
+    });
+
+}
+
+
+// Authentication state
+onAuthStateChanged(auth, user => {
+
+    isAdminLoggedIn = Boolean(
+        user && user.uid === ADMIN_UID
+    );
+
+});
+
+
+// Filter bookings
+function filterBookings(value) {
+
+    currentFilter = value;
+
+    renderBookings();
+
+}
+
+
+// Dashboard
+async function updateDashboard() {
+
+    const total = document.getElementById("totalBookings");
+    const todayCount = document.getElementById("todayBookings");
+    const newCount = document.getElementById("newBookings");
+    const confirmedCount = document.getElementById("confirmedBookings");
+    const cancelledCount = document.getElementById("cancelledBookings");
+
+    const list = document.getElementById("bookingsList");
+
+    if (!total || !list || !isAdminLoggedIn) return;
+
+    list.innerHTML = "<p>جاري تحميل الحجوزات...</p>";
+
+    try {
+
+        const snapshot = await getDocs(collection(db, "bookings"));
+
+        allBookings = snapshot.docs.map(item => ({
+            id: item.id,
+            ...item.data()
+        }));
+
+        const today = new Date();
+
+        const localDate = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
+
+        total.textContent = allBookings.length;
+
+        todayCount.textContent = allBookings.filter(
+            item => item.date === localDate
+        ).length;
+
+        newCount.textContent = allBookings.filter(
+            item => item.status === "New"
+        ).length;
+
+        confirmedCount.textContent = allBookings.filter(
+            item => item.status === "Confirmed"
+        ).length;
+
+        cancelledCount.textContent = allBookings.filter(
+            item => item.status === "Cancelled"
+        ).length;
+
+        renderBookings();
+
+    } catch (error) {
+
+        console.error("Dashboard error:", error);
+
+        list.innerHTML =
+            "<p>تعذر تحميل الحجوزات. تحقق من اتصال Firebase والقواعد.</p>";
+
+    }
+
+}
+
+
+// Render bookings
+function renderBookings() {
+
+    const list = document.getElementById("bookingsList");
+
+    if (!list) return;
+
+    let filteredBookings = allBookings;
+
+    if (currentFilter !== "all") {
+
+        filteredBookings = allBookings.filter(
+            item => item.status === currentFilter
+        );
+
+    }
+
+    filteredBookings.sort((a, b) => {
+
+        return `${b.date} ${b.time}`.localeCompare(
+            `${a.date} ${a.time}`
+        );
+
+    });
+
+    if (filteredBookings.length === 0) {
+
+        list.innerHTML = "<p>لا توجد حجوزات في هذا التصنيف.</p>";
+
+        return;
+
+    }
+
+    list.innerHTML = filteredBookings.map(item => {
+
+        let statusText = "جديد";
+
+        if (item.status === "Confirmed") {
+            statusText = "مؤكد";
+        }
+
+        if (item.status === "Cancelled") {
+            statusText = "ملغي";
+        }
+
+        let actions = "";
+
+        if (item.status === "New") {
+
+            actions = `
+                <button
+                    class="confirm-booking"
+                    onclick="updateBookingStatus('${escapeHTML(item.id)}', 'Confirmed')">
+                    تأكيد الحجز
+                </button>
+
+                <button
+                    class="delete-booking"
+                    onclick="updateBookingStatus('${escapeHTML(item.id)}', 'Cancelled')">
+                    إلغاء الحجز
+                </button>
+            `;
+
+        } else if (item.status === "Confirmed") {
+
+            actions = `
+                <button
+                    class="delete-booking"
+                    onclick="updateBookingStatus('${escapeHTML(item.id)}', 'Cancelled')">
+                    إلغاء الحجز
+                </button>
+            `;
+
+        }
+
+        return `
+
+            <div class="booking-item">
+
+                <strong>${escapeHTML(item.name)}</strong>
+                <br>
+
+                الهاتف: ${escapeHTML(item.phone)}
+                <br>
+
+                الخدمة: ${escapeHTML(item.service)}
+                <br>
+
+                الحلاق: ${escapeHTML(item.barber)}
+                <br>
+
+                الموعد:
+                ${escapeHTML(item.date)}
+                -
+                ${escapeHTML(item.time)}
+                <br>
+
+                الحالة: ${statusText}
+
+                <br><br>
+
+                ${actions}
+
+            </div>
+
+        `;
+
+    }).join("");
+
+}
+
+
+// Change booking status
+async function updateBookingStatus(id, newStatus) {
+
+    if (!isAdminLoggedIn) return;
+
+    if (!["Confirmed", "Cancelled"].includes(newStatus)) {
+        return;
+    }
+
+    const message = newStatus === "Confirmed"
+        ? "هل تريد تأكيد هذا الحجز؟"
+        : "هل تريد إلغاء هذا الحجز؟";
+
+    if (!confirm(message)) return;
+
+    try {
+
+        const bookingRef = doc(db, "bookings", id);
+
+        if (newStatus === "Confirmed") {
+
+            await updateDoc(bookingRef, {
+                status: "Confirmed"
+            });
+
+        } else {
+
+            const booking = allBookings.find(
+                item => item.id === id
+            );
+
+            if (!booking) return;
+
+            const batch = writeBatch(db);
+
+            batch.update(bookingRef, {
+                status: "Cancelled"
+            });
+
+            if (booking.slotId) {
+
+                const slotRef = doc(db, "slots", booking.slotId);
+
+                batch.delete(slotRef);
+
+            }
+
+            await batch.commit();
+
+        }
+
+        await updateDashboard();
+
+    } catch (error) {
+
+        console.error("Status update error:", error);
+
+        alert("تعذر تغيير حالة الحجز. حاول مرة أخرى.");
+
+    }
+
+}
+
+
+// Logout
+async function logout() {
+
+    await signOut(auth);
+
+    isAdminLoggedIn = false;
+
+    allBookings = [];
+
+    showPage("home");
+
+}
+
+
+// Filter control
+const bookingFilter = document.getElementById("bookingFilter");
+
+if (bookingFilter) {
+
+    bookingFilter.addEventListener("change", function() {
+
+        filterBookings(this.value);
+
+    });
+
+}
+
+
+// Expose functions to HTML
+window.showPage = showPage;
+window.selectService = selectService;
+window.selectBarber = selectBarber;
+window.updateBookingStatus = updateBookingStatus;
+window.logout = logout;
+
+
+// Start website
+showPage("home");
