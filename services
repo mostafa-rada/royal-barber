@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الخدمات | ROYAL BARBER</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>ROYAL BARBER</h2>
+
+    <div class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="services.html">الخدمات</a>
+        <a href="booking.html">الحجز</a>
+    </div>
+</nav>
+
+<main class="services">
+    <h2>خدماتنا</h2>
+
+    <div class="service-container">
+
+        <div class="service-card">
+            <h3>حلاقة شعر</h3>
+            <p>100 جنيه</p>
+        </div>
+
+        <div class="service-card">
+            <h3>حلاقة ذقن</h3>
+            <p>60 جنيه</p>
+        </div>
+
+        <div class="service-card">
+            <h3>شعر + ذقن</h3>
+            <p>140 جنيه</p>
+        </div>
+
+    </div>
+</main>
+
+</body>
+</html>
